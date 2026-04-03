@@ -73,6 +73,7 @@ if event.type == "Element":
 | **Session reuse in init()** | All connections created once per pod lifetime. |
 | **Unordered delivery** | EXR files are independent. Concurrent processing. |
 | **Deterministic embeddings** | No ML model dependency in container. |
+| **Idempotent upsert** | SELECT before INSERT prevents duplicates on re-ingestion. |
 | **Auto-provisioning tables** | Self-contained function. No manual setup. |
 | **Denormalized file_path** | Avoids JOINs for common queries. |
 

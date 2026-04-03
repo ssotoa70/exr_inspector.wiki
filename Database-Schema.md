@@ -91,6 +91,18 @@ with session.transaction() as tx:
     channels = schema.table('channels').select().read_all().to_pandas()
 ```
 
+## Idempotent Upsert
+
+Re-ingesting the same files does NOT create duplicates:
+
+| Scenario | Result |
+|----------|--------|
+| New file | INSERT all 4 tables |
+| Same file re-ingested (unchanged) | UPDATE `last_inspected` + increment `inspection_count` |
+| Same file re-ingested (modified) | New `file_id` (different `header_hash`) -> INSERT as new |
+
+The `file_id` is deterministic: `SHA256(path + mtime + header_hash)`.
+
 ## Vector Similarity Search (ADBC)
 
 ```sql
