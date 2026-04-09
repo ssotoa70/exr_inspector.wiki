@@ -8,7 +8,7 @@ Four tables auto-created in VAST DataBase on first invocation.
 |--------|------|-------------|
 | `file_id` | STRING | SHA256-based unique identifier |
 | `file_path` | STRING | S3 object key |
-| `file_path_normalized` | STRING | Lowercased for deduplication |
+| `file_path_normalized` | STRING | VAST view path from `elementpath` extension, lowercased with forward slashes, used for deduplication |
 | `header_hash` | STRING | SHA256 of header structure |
 | `size_bytes` | INT64 | Full file size |
 | `mtime` | STRING | Modification time (ISO 8601) |

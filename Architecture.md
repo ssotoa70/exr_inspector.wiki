@@ -63,7 +63,11 @@ if event.type == "Element":
     element_event = event.as_element_event()
     bucket = element_event.bucket          # From elementpath
     key = element_event.object_key         # From elementpath
+    # VAST view path — used as file_path stored in DB
+    elementpath = element_event.extensions.get("elementpath")
 ```
+
+`elementpath` is the actual VAST storage path (e.g. `/views/renders/shot010/beauty.0001.exr`). It is used as `file_path` in the database so that `file_path_normalized` reflects the real VAST view path, not a container filesystem path. When `elementpath` is absent (e.g. test invocations via data payload), the S3 object key is used as fallback.
 
 ## Design Decisions
 

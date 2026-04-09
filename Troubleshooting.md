@@ -47,6 +47,11 @@ Schema mismatch between DDL and insert. **Fix:** Use a new schema name (auto-cre
 - Check identity policy has `s3:Tabular*` on the DB bucket
 - Check `S3_ENDPOINT` has no trailing slash (causes `//` in URL)
 
+### file_path_normalized stores `/workspace/<filename>` instead of VAST view path
+`_normalize_path()` was calling `pathlib.Path.resolve()` which resolved the path against the container filesystem (`/workspace/`).
+**Fixed** in commit `d590baa`: `_normalize_path()` now does pure string normalization (lowercase, forward slashes, no trailing slash) without touching the filesystem. `handler()` now reads `elementpath` from event extensions and uses it as `file_path` so the VAST view path is stored.
+**If you have stale rows:** query `files` where `file_path_normalized LIKE '/workspace/%'` and re-ingest those files to generate correct entries.
+
 ### frame_number is NULL
 Filename doesn't match pattern `[._](\d{3,8})\.exr$`.
 Matches: `pixar_0001.exr`, `beauty.1001.exr`
