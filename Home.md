@@ -46,6 +46,14 @@ Uses S3 Range GET to fetch only the EXR header (~256KB) instead of downloading t
 - [[Performance Optimization]] - Scaling for production throughput
 - [[Troubleshooting]] - Common issues and solutions
 
+> **Looking at multi-format frame metadata or AOV-level grouping?**
+> See [`frame-metadata-extractor`](https://github.com/ssotoa70/frame-metadata-extractor)
+> — the multi-format (EXR/DPX/TIFF/PNG/TGA/HDR/JPEG2000/Cineon)
+> successor that adds first-class AOV records (cryptomatte rollup, light
+> groups, stereo views, color-space classification, per-frame size).
+> Side-by-side comparison and migration guide:
+> [vs exr-inspector](https://github.com/ssotoa70/frame-metadata-extractor/wiki/vs-exr-inspector).
+
 ## Quick Start
 
 ```bash
